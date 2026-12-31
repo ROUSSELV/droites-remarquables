@@ -45,6 +45,7 @@ h1,h2,h3{font-family:var(--fh);line-height:1.15;margin:0}
 <style>
 header{background:#0E1530;color:#fff;border-bottom:2px solid var(--or)}
 header .w{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.pill.or{background:linear-gradient(#FBE08F,#E0A93F);border-color:#A8741B;color:#2A1B05}#who{font:500 .92rem/1.2 var(--fh);color:#F6DDA6;margin:-6px 0 2px}#who:empty{display:none}
 h1{font:800 clamp(1.1rem,2.6vw,1.5rem)/1.1 var(--ft)}h1 button{all:unset;cursor:pointer;color:var(--go);min-height:44px;display:flex;align-items:center}
 .xp{display:flex;gap:10px;align-items:center;font-family:var(--fh);font-weight:600}.xp i{display:block;width:110px;height:12px;border:2px solid var(--or);border-radius:9px;background:#0b1026;overflow:hidden}.xp i b{display:block;height:100%;background:var(--go)}
 .htools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:relative}
@@ -72,20 +73,17 @@ nav{position:sticky;top:0;z-index:8;height:calc(100vh - var(--hh,62px));max-heig
 @media(max-width:720px){.lay{display:block}nav{height:auto;padding:4px 6px;background:#0E1530;border-bottom:2px solid var(--or)}#tabs{flex-direction:row;height:78px;overflow-x:auto;overflow-y:hidden}#tabs button{flex:0 0 78px;flex-direction:column;justify-content:center;gap:0;padding:0 2px 7px;text-align:center}#tabs button::before{inset:46% 0 0 0}#tabs button::after{inset:calc(46% + 2px) 2px 2px 2px}#tabs .ico{flex:none;height:44px}#tabs .rond{height:42px;width:42px}#tabs span{flex:none;font-size:.82rem}#tabs small{display:none}}
 </style>
 <header><div class="w">
-  <h1><button data-go="accueil">Le Monde des Triangles</button></h1>
+  <div><h1><button data-go="accueil">Le Monde des Triangles</button></h1><div id="who"></div></div>
   <div class="xp"><span id="rang"></span><i aria-hidden="true"><b id="xpb"></b></i><span id="xpt"></span></div>
   <div class="htools">
     <button class="pill" id="cb" aria-expanded="false" aria-controls="cp">Aa Confort de lecture</button>
-    <button class="pill" id="rz">Nouveau binôme</button>
+    <button class="pill" id="eqb">Changer d’équipe</button>
+    <button class="pill or" id="bye">C’est fini pour aujourd’hui</button>
     <div class="comf" id="cp" hidden>
       <b>Taille du texte</b>
       <div id="cs"><button data-v="1">A</button><button data-v="1.13">A+</button><button data-v="1.27">A++</button></div>
       <b>Lecture</b>
       <div><button id="cf">Police Lexend</button><button id="ce">Texte aéré</button></div>
-    </div>
-    <div class="comf" id="rzp" hidden>
-      <span>Effacer toutes les réussites enregistrées sur cette tablette ?</span>
-      <div><button id="rzy">Oui, effacer</button><button id="rzn">Non</button></div>
     </div>
   </div>
 </div></header>
@@ -425,29 +423,48 @@ summary{cursor:pointer;font-family:var(--fh);font-weight:600;color:var(--vi);min
 <section id="parcours" hidden>
   <h2 class="act">Mon parcours</h2>
   <p id="ptx"></p><div id="plist"></div>
+  <p style="text-align:right;margin-top:26px"><button class="ens" style="color:var(--mut)" data-ens>Réservé à l’enseignant</button></p>
 </section>
 
 <section id="bilan" hidden>
   <h2 class="act">Le grimoire des formules</h2>
-  <h2 id="g-med" style="font-size:1.4rem;color:var(--vi);margin:18px 0 12px">Les médiatrices</h2>
+  <div data-g="act1"><div class="gl" hidden>🔒 Cette page du grimoire s’écrira quand tu auras terminé : <b>La Forêt – 1. La clairière</b>.</div><div class="gc"><h2 id="g-med" style="font-size:1.4rem;color:var(--vi);margin:18px 0 12px">Les médiatrices</h2>
   <div class="two"><div class="prop"><b>Définition</b><br>La médiatrice d’un segment est la droite qui coupe ce segment perpendiculairement en son milieu.</div><div class="fig" id="g1"></div></div>
   <div class="prop"><b>Propriété 1</b><br><b>SI</b> un point appartient à la médiatrice d’un segment,<br><b>ALORS</b> il est équidistant des deux extrémités de ce segment.</div>
-  <div class="prop"><b>Propriété 2</b><br><b>SI</b> un point est équidistant des deux extrémités d’un segment,<br><b>ALORS</b> il appartient à la médiatrice de ce segment.</div>
-  <div class="two"><div class="prop"><b>Propriété démontrée</b><br>Les trois médiatrices d’un triangle sont concourantes.<br>Leur point d’intersection est le centre du cercle circonscrit au triangle : le cercle qui passe par ses trois sommets.</div><div class="fig" id="g2"></div></div>
-  <h2 id="g-part" style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Dans les triangles particuliers</h2>
+  <div class="prop"><b>Propriété 2</b><br><b>SI</b> un point est équidistant des deux extrémités d’un segment,<br><b>ALORS</b> il appartient à la médiatrice de ce segment.</div></div></div>
+<div data-g="act3"><div class="gl" hidden>🔒 Cette page du grimoire s’écrira quand tu auras terminé : <b>La Forêt – 3. Les arches</b>.</div><div class="gc">  <div class="two"><div class="prop"><b>Propriété démontrée</b><br>Les trois médiatrices d’un triangle sont concourantes.<br>Leur point d’intersection est le centre du cercle circonscrit au triangle : le cercle qui passe par ses trois sommets.</div><div class="fig" id="g2"></div></div></div></div>
+<div data-g="pic"><div class="gl" hidden>🔒 Cette page du grimoire s’écrira quand tu auras terminé : <b>Le Pic des Hauteurs</b>.</div><div class="gc">  <h2 id="g-haut" style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Les hauteurs</h2>
+  <div class="two"><div class="prop"><b>Définition</b><br>Une hauteur d’un triangle est une droite qui passe par un sommet et qui est perpendiculaire au côté opposé à ce sommet.<br><br><b style="color:var(--gr)">Propriété admise</b><br>Les trois hauteurs d’un triangle sont concourantes en un point appelé orthocentre.<br><br><b style="color:var(--bl)">Remarque</b><br><b>SI</b> les trois angles sont aigus, <b>ALORS</b> l’orthocentre est à l’intérieur du triangle.<br><b>SI</b> un angle est obtus, <b>ALORS</b> l’orthocentre est à l’extérieur du triangle.<br><b>SI</b> le triangle est rectangle, <b>ALORS</b> l’orthocentre est le sommet de l’angle droit.</div><div class="fig" id="g4"></div></div></div></div>
+<div data-g="sanct"><div class="gl" hidden>🔒 Cette page du grimoire s’écrira quand tu auras terminé : <b>Le Sanctuaire de l’Aire</b>.</div><div class="gc">  <div class="prop" id="g-aire"><b>Aire d’un triangle</b><br>Aire = (longueur d’une base × hauteur relative à cette base) ÷ 2<br>Les deux longueurs sont dans la même unité.</div></div></div>
+<div data-g="act6"><div class="gl" hidden>🔒 Cette page du grimoire s’écrira quand tu auras terminé : <b>La Vallée des Médianes</b>.</div><div class="gc">  <h2 id="g-mdn" style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Les médianes</h2>
+  <div class="two"><div class="prop"><b>Définition</b><br>Une médiane d’un triangle est une droite qui passe par un sommet et par le milieu du côté opposé à ce sommet.<br><br><b style="color:var(--gr)">Propriété démontrée</b><br>Une médiane partage un triangle en deux triangles de même aire.</div><div class="fig" id="g5"></div></div></div></div>
+<div data-g="act4"><div class="gl" hidden>🔒 Cette page du grimoire s’écrira quand tu auras terminé : <b>L’Île des Triangles Particuliers</b>.</div><div class="gc">  <h2 id="g-part" style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Dans les triangles particuliers</h2>
   <div class="opts c4" id="g3"></div>
-  <div class="prop"><b>Triangle isocèle en A</b><br>La hauteur issue de A, la médiane issue de A et la médiatrice de [BC] sont confondues.</div>
-  <h2 id="g-haut" style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Les hauteurs et l’aire</h2>
-  <div class="two"><div class="prop"><b>Définition</b><br>Une hauteur d’un triangle est une droite qui passe par un sommet et qui est perpendiculaire au côté opposé à ce sommet.<br><br><b style="color:var(--gr)">Propriété admise</b><br>Les trois hauteurs d’un triangle sont concourantes en un point appelé orthocentre.<br><br><b style="color:var(--bl)">Remarque</b><br><b>SI</b> les trois angles sont aigus, <b>ALORS</b> l’orthocentre est à l’intérieur du triangle.<br><b>SI</b> un angle est obtus, <b>ALORS</b> l’orthocentre est à l’extérieur du triangle.<br><b>SI</b> le triangle est rectangle, <b>ALORS</b> l’orthocentre est le sommet de l’angle droit.</div><div class="fig" id="g4"></div></div>
-  <div class="prop" id="g-aire"><b>Aire d’un triangle</b><br>Aire = (longueur d’une base × hauteur relative à cette base) ÷ 2<br>Les deux longueurs sont dans la même unité.</div>
-  <h2 id="g-mdn" style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Les médianes</h2>
-  <div class="two"><div class="prop"><b>Définition</b><br>Une médiane d’un triangle est une droite qui passe par un sommet et par le milieu du côté opposé à ce sommet.<br><br><b style="color:var(--gr)">Propriété démontrée</b><br>Une médiane partage un triangle en deux triangles de même aire.</div><div class="fig" id="g5"></div></div>
-  <h2 style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Pour aller plus loin : la droite d’Euler</h2>
-  <div class="prop rem"><b>Remarque</b><br>Quand un triangle n’est pas équilatéral, l’orthocentre H, le centre de gravité G et le centre O du cercle circonscrit sont alignés.<br>La droite qui passe par ces trois points s’appelle la droite d’Euler.</div>
+  <div class="prop"><b>Triangle isocèle en A</b><br>La hauteur issue de A, la médiane issue de A et la médiatrice de [BC] sont confondues.</div></div></div>
+<div data-g="euler"><div class="gl" hidden>🔒 Cette page du grimoire s’écrira quand tu auras terminé : <b>La Droite d’Euler</b>.</div><div class="gc">  <h2 style="font-size:1.4rem;color:var(--vi);margin:26px 0 12px">Pour aller plus loin : la droite d’Euler</h2>
+  <div class="prop rem"><b>Remarque</b><br>Quand un triangle n’est pas équilatéral, l’orthocentre H, le centre de gravité G et le centre O du cercle circonscrit sont alignés.<br>La droite qui passe par ces trois points s’appelle la droite d’Euler.</div></div></div>
 </section>
 </main>
 </div></div>
 <div id="toast" role="status" hidden></div>
+<style>
+#cover{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(160deg,#121A3A,#2B2358 55%,#17405C);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,24px);padding:16px}
+#cover[hidden]{display:none}#cover .im{width:min(100%,calc((100vh - 190px)*1.7778));max-width:1200px;aspect-ratio:1344/756;background-size:100% 100%;border-radius:12px;flex:none}
+#cover .btn{font:600 1.45rem/1.2 var(--fp);text-transform:uppercase;letter-spacing:.03em;padding:14px 38px;box-shadow:0 0 26px rgba(242,204,107,.45)}
+#cover .ens,.ens{border:0;background:none;color:#D9CFEF;text-decoration:underline;min-height:44px;padding:0 12px;font-size:1rem}
+#dlg{position:fixed;inset:0;z-index:60;overflow:auto;background:rgba(10,14,34,.78);padding:18px;display:grid;place-items:start center}#dlg[hidden]{display:none}
+#dlg>div{width:min(100%,680px);margin:auto;background:var(--pa);border:3px solid var(--or);outline:2px solid rgba(214,161,59,.45);outline-offset:4px;border-radius:16px;padding:22px clamp(16px,4vw,30px)}#dlg>div.wide{width:min(100%,1000px)}
+#dlg h2{font:600 1.65rem/1.15 var(--fp);text-transform:uppercase;color:#6B4226;margin-bottom:8px}#dlg h3{font:600 1.2rem/1.2 var(--fp);text-transform:uppercase;color:#6B4226;margin:20px 0 8px}#dlg p{margin:6px 0 12px}
+#dlg label{display:block;font-weight:700;margin-top:8px}#dlg input,#dlg select{display:block;width:100%;min-height:46px;font:inherit;font-size:max(16px,1.05rem);color:var(--ink);background:#fff;border:2px solid #C48E56;border-radius:10px;padding:6px 12px}
+#dlg .pin{max-width:200px;letter-spacing:.25em;text-align:center;font-weight:700}#dlg .sec{-webkit-text-security:disc}
+#dlg .err{color:var(--re);font-weight:700;min-height:1.5em}#dlg .elv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px;border-left:4px solid var(--or);padding-left:14px;margin:12px 0}#dlg .elv b{grid-column:1/-1;color:var(--ord)}
+.eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}.eqs button{border:2px solid #C48E56;background:linear-gradient(#845C3A,#5C3A24);color:#FCEED0;border-radius:12px;padding:10px 14px;min-height:62px;text-align:left;line-height:1.3}.eqs small{display:block;color:#F6DDA6}
+.pt{width:100%;border-collapse:collapse}.pt th{background:#6B4226;color:#FCEED0;text-align:left;font-family:var(--fp)}.pt th,.pt td{padding:7px 10px;border-bottom:1px solid var(--li)}.pt code{font:700 1.15rem/1 Menlo,Consolas,monospace;letter-spacing:.08em}.pt button{border:2px solid #C48E56;background:#fff;border-radius:8px;min-height:40px;padding:2px 10px}
+#tabs button.clos{color:#D5C6B4}#tabs button.clos .ico{filter:grayscale(1) brightness(.6)}#tabs button.clos::after{background:linear-gradient(#5B5048,#3E342E)}.map .tag.clos{background:#2B2B38;border-color:#8D8794;color:#D5D0DC}.steps button.clos,.go.clos{opacity:.65}
+.gl{border:2px dashed var(--or);border-radius:12px;background:var(--ors);padding:12px 16px;margin:18px 0}
+</style>
+<section id="cover"><div class="im" role="img" aria-label="Le Monde des Triangles : les droites remarquables dans un triangle"></div><button class="btn" id="entrer">Entrer dans l’aventure</button><button class="ens" data-ens>Réservé à l’enseignant</button></section>
+<div id="dlg" role="dialog" aria-modal="true" hidden><div></div></div>
 
 <script>
 {
@@ -490,8 +507,27 @@ function dyn(host,w,h,pts,draw,o={}){
   ren();return{ren,pts}}
 
 /* ---------- réussites enregistrées ---------- */
-const KEY='droites-remarquables-5e';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+/* Une sauvegarde par équipe, sur cette tablette. */
+const KEY='droites-remarquables-5e',EK='triangles-5e';
+const CLASSES=['5 AZUR','5 CORAIL','5 INDIGO','5 IVOIRE'];
+/* SUIVI GOOGLE SHEETS : coller entre les apostrophes l'adresse de l'application Web (elle se termine par /exec) */
+const SUIVI_URL='';
+/* 'auto' : une partie s'ouvre quand la précédente est terminée, ou avec le code enseignant.
+   'code' : chaque partie s'ouvre uniquement avec le code enseignant. */
+const OUVERTURE='auto';
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const vide=()=>({done:{},open:{},k:{},vu:{},t:0,pt:{}});
+let EQ=lire(EK+'-equipes',[]),cur=null,E=vide(),done=E.done,PROF='',ICI='accueil';
+const charge=id=>Object.assign(vide(),lire(EK+':'+id,{}));
+const save=()=>{if(cur&&!PROF)ecrire(EK+':'+cur,E)};
+/* essais et réussites de chaque question */
+const essai=(id,ok)=>{if(!cur||PROF||done[id])return;const x=E.k[id]||(E.k[id]=[0,0]);x[0]++;if(ok)x[1]++;save()};
+const vu=id=>{if(cur&&!PROF&&!done[id]){E.vu[id]=1;save()}};
+/* codes enseignant : la page ne contient que leurs empreintes */
+const hsh=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h>>>0};
+const codeDe=(id,p)=>{let h=hsh('ouvre|'+id+'|'+p),o='';for(let i=0;i<5;i++){o+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[h%32];h=Math.floor(h/32)}return o};
+const net=c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,''),HPROF=3057311061,HOUV={act1:1394218313,act2:3566245752,act3:2218532955,pic:2477388891,sanct:1272488219,act6:155521882,act4:817761578,euler:1914104,defis:1562067582};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WO=[ /* id, titre, nom court, étapes, couleur, cadrage de l'image, étiquette, récit */
  ['foret','La Forêt des Médiatrices','Forêt',['act1','act2','act3'],'#3FA66B',[95,150,290,195],[239,402],'Au cœur de la forêt, trois faisceaux se croisent dans un bassin.<br>Découvre pourquoi ils se rencontrent toujours.'],
  ['pic','Le Pic des Hauteurs','Pic',['pic'],'#4E9BD8',[340,250,268,200],[518,521],'Du sommet, une seule route descend tout droit.<br>Prends ton équerre pour la tracer.'],
@@ -501,6 +537,9 @@ const WO=[ /* id, titre, nom court, étapes, couleur, cadrage de l'image, étiqu
  ['euler','La Droite d’Euler','Euler',['euler'],'#D8567A',[948,452,122,112],[1104,656],'Trois points remarquables, une seule droite.<br>Rassemble tout ce que tu as appris pour la découvrir.']];
 const SEC=[...WO.flatMap(w=>w[3]),'defis'],ALL=['accueil',...SEC,'parcours','bilan'];
 const cnt=(...L)=>{const q=L.flatMap(id=>$$('#'+id+' .q'));return[q.filter(x=>done[x.dataset.t]).length,q.length]};
+const NOMP={act1:'La Forêt – 1. La clairière',act2:'La Forêt – 2. Le bassin',act3:'La Forêt – 3. Les arches',pic:'Le Pic des Hauteurs',sanct:'Le Sanctuaire de l’Aire',act6:'La Vallée des Médianes',act4:'L’Île des Triangles Particuliers',euler:'La Droite d’Euler',defis:'Défis et quêtes'};
+const finie=id=>{const[a,b]=cnt(id);return a===b};
+const ouverte=id=>{const i=SEC.indexOf(id);return !!PROF||i<1||!!E.open[id]||(OUVERTURE==='auto'&&finie(SEC[i-1]))};
 const full=w=>{const[a,b]=cnt(...w[3]);return a===b};
 const gem=(c,on=1)=>`<svg viewBox="0 0 44 44" class="${on?'':'off'}" aria-hidden="true"><path d="M22 2 41 15 34 38H10L3 15Z" fill="${c}" stroke="#F2CC6B" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 2 14 17H30ZM3 15l11 2-4 21M41 15l-11 2 4 21M14 17l8 21 8-21" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-opacity=".7"/></svg>`;
 const ICO={accueil:'im',foret:'foret',pic:'ile-pic',sanct:'ile-sanct',vallee:'ile-vallee',ile:'ile-ile',euler:'im rond',defis:'rouleau',bilan:'livre',parcours:'magicien'};
@@ -508,20 +547,25 @@ const NAV=[['accueil','Carte'],...WO.map(w=>[w[3][0],w[2],w]),['defis','Défis']
 function marks(){$$('.q').forEach(q=>{q.classList.toggle('done',!!done[q.dataset.t]);q.classList.toggle('lock',!!q.dataset.need&&!done[q.dataset.need])});
   const[a,b]=cnt(...SEC),n=WO.filter(full).length,p=a/b*100+'%',rg=a===b?'Maître des triangles':n>2?'Géomètre':n?'Compagnon':'Apprenti';
   $('#rang').textContent=rg;$('#xpt').textContent=`★ ${a}/${b}`;$('#xpb').style.width=p;
-  NAV.forEach(([id,,w])=>{const s=$(`#tabs [data-go=${id}] small`);if(s){const[x,y]=cnt(...(w?w[3]:[id]));s.textContent=x===y?'✓':`${x}/${y}`}});
-  const nx=WO.findIndex(w=>!full(w));$('#tags').innerHTML=WO.map((w,i)=>{const[x,y]=cnt(...w[3]),[u,v]=w[6];return `<span class="tag${i===nx?' nx':''}" style="left:${u/13.44}%;top:${v/7.56}%"><b>${i+1}</b> · ${x}/${y} ★</span>`+(x===y?`<span class="sc" style="left:${(u+70)/13.44}%;top:${(v+3)/7.56}%">${gem(w[4])}</span>`:'')}).join('');
-  const li=WO.map((w,i)=>{const[x,y]=cnt(...w[3]);return `<button class="go" data-go="${w[3][0]}">${gem(w[4],x===y)}<span><b>${i+1}. ${w[1]}</b></span><em>${x}/${y} ★</em></button>`}).join('')+(()=>{const[x,y]=cnt('defis');return `<button class="go" data-go="defis">${gem('#D8567A',x===y)}<span><b>Défis et quêtes</b></span><em>${x}/${y} ★</em></button>`})();
-  $('#mob').innerHTML=li;$('#plist').innerHTML=li;$('#ptx').innerHTML=`Tu es <b>${rg}</b>.<br>Tu as gagné ${a} étoile${a>1?'s':''} sur ${b} et ${n} sceau${n>1?'x':''} sur 6.<br>Suis l’ordre des îles : chacune prépare la suivante.`}
+  NAV.forEach(([id,,w])=>{const s=$(`#tabs [data-go=${id}] small`);if(s){const[x,y]=cnt(...(w?w[3]:[id])),o=ouverte(id);s.textContent=!o?'🔒 fermé':x===y?'✓':`${x}/${y}`;s.closest('button').classList.toggle('clos',!o)}});
+  const nx=WO.findIndex(w=>!full(w));$('#tags').innerHTML=WO.map((w,i)=>{const[x,y]=cnt(...w[3]),[u,v]=w[6];return `<span class="tag${!ouverte(w[3][0])?' clos':i===nx?' nx':''}" style="left:${u/13.44}%;top:${v/7.56}%"><b>${i+1}</b> · ${ouverte(w[3][0])?`${x}/${y} ★`:'🔒'}</span>`+(x===y?`<span class="sc" style="left:${(u+70)/13.44}%;top:${(v+3)/7.56}%">${gem(w[4])}</span>`:'')}).join('');
+  const li=WO.map((w,i)=>{const[x,y]=cnt(...w[3]);return `<button class="go${ouverte(w[3][0])?'':' clos'}" data-go="${w[3][0]}">${gem(w[4],x===y)}<span><b>${i+1}. ${w[1]}</b></span><em>${ouverte(w[3][0])?'':'🔒 '}${x}/${y} ★</em></button>`}).join('')+(()=>{const[x,y]=cnt('defis');return `<button class="go${ouverte('defis')?'':' clos'}" data-go="defis">${gem('#D8567A',x===y)}<span><b>Défis et quêtes</b></span><em>${ouverte('defis')?'':'🔒 '}${x}/${y} ★</em></button>`})();
+  $('#mob').innerHTML=li;$('#plist').innerHTML=li;$('#ptx').innerHTML=`Tu es <b>${rg}</b>.<br>Tu as gagné ${a} étoile${a>1?'s':''} sur ${b} et ${n} sceau${n>1?'x':''} sur 6.<br>Termine une partie pour ouvrir la suivante.`;
+  const m=EQ.find(x=>x.id===cur);$('#who').textContent=PROF?'Mode enseignant : tout est ouvert':m?`${nomEq(m)} · ${m.classe}`:'';$('#eqb').textContent=PROF?'Quitter le mode enseignant':'Changer d’équipe';
+  $$('[data-g]').forEach(g=>{const p=g.dataset.g,o=ouverte(SEC[SEC.indexOf(p)+1]);$('.gc',g).hidden=!o;$('.gl',g).hidden=o})}
+const nomEq=m=>m.mem.map(x=>(x[0]+' '+x[1]).trim()).join(' et ');
 let tt;const toast=h=>{const t=$('#toast');t.innerHTML=h;t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,h.length>90?5000:2200)};
-const win=id=>{if(done[id])return;const was=WO.map(full);done[id]=1;save();marks();
-  const k=WO.findIndex((w,i)=>full(w)&&!was[i]);toast(k<0?'★ Une étoile de plus !':`<span style="display:flex;justify-content:center;align-items:end;gap:10px"><span class="perso chouette" style="width:52px;height:110px"></span><span style="width:60px">${gem(WO[k][4])}</span></span>Île terminée !<br>Tu gagnes le sceau : ${WO[k][1]}.`)};
+const win=id=>{if(done[id])return;const was=WO.map(full),p=$(`.q[data-t=${id}]`)?.closest('section').id;done[id]=1;save();marks();
+  const fin=p&&finie(p),k=WO.findIndex((w,i)=>full(w)&&!was[i]),n=fin&&SEC[SEC.indexOf(p)+1],sv=n?(ouverte(n)?'<br>Une nouvelle partie est ouverte :<br>'+NOMP[n]:'<br>Appelle ton professeur pour ouvrir la partie suivante.'):'';
+  toast(k>=0?`<span style="display:flex;justify-content:center;align-items:end;gap:10px"><span class="perso chouette" style="width:52px;height:110px"></span><span style="width:60px">${gem(WO[k][4])}</span></span>Île terminée !<br>Tu gagnes le sceau : ${WO[k][1]}.${sv}`:fin?`★ Partie terminée !${sv}<span hidden>${'.'.repeat(90)}</span>`:'★ Une étoile de plus !');
+  envoi(fin?'partie':'etoile',p)};
 
 /* ---------- questions ---------- */
 function qcm(id,opts,good,expl,cls=''){const h=$('#'+id);
   h.innerHTML=`<div class="opts ${cls}">${opts.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
   const f=$('.fb',h),B=$$('button',h);
   const ok=()=>{B.forEach((b,i)=>{b.classList.remove('ko');b.classList.toggle('ok',i===good);b.disabled=true});f.className='fb ok';f.innerHTML=expl};
-  B.forEach((b,i)=>b.onclick=()=>{if(i===good){ok();win(id)}else{b.classList.add('ko');f.className='fb ko';f.innerHTML=opts[i][1]}});
+  B.forEach((b,i)=>b.onclick=()=>{if(!b.classList.contains('ko'))essai(id,i===good);if(i===good){ok();win(id)}else{b.classList.add('ko');f.className='fb ko';f.innerHTML=opts[i][1]}});
   if(done[id])ok()}
 
 function fill(id,html,ans,bad,expl,hint){const h=$('#'+id);const all=[...ans,...bad];
@@ -536,8 +580,8 @@ function fill(id,html,ans,bad,expl,hint){const h=$('#'+id);const all=[...ans,...
   T.forEach((t,j)=>t.onclick=()=>{if(cur<0)return;got[cur]=j;B[cur].classList.remove('ko');next();ren()});
   $('.v',h).onclick=()=>{if(got.includes(-1)){f.className='fb in';f.textContent='Complète d’abord toutes les cases.';return}
     const w=B.filter((b,i)=>{const k=mix[got[i]]!==ans[i];b.classList.toggle('ko',k);return k});
-    if(!w.length){ok();win(id)}else{fail++;f.className='fb ko';f.innerHTML=`${w.length>1?w.length+' cases sont à revoir.':'Une case est à revoir.'}<br>${hint}`;if(fail>1)$('.s',h).hidden=false}};
-  $('.s',h).onclick=()=>{ok();win(id)};
+    essai(id,!w.length);if(!w.length){ok();win(id)}else{fail++;f.className='fb ko';f.innerHTML=`${w.length>1?w.length+' cases sont à revoir.':'Une case est à revoir.'}<br>${hint}`;if(fail>1)$('.s',h).hidden=false}};
+  $('.s',h).onclick=()=>{vu(id);ok();win(id)};
   ren();if(done[id])ok()}
 
 /* réponses numériques au clavier */
@@ -548,8 +592,8 @@ function nums(id,html,ans,expl,hint){const h=$('#'+id);let fail=0;
   N.forEach(e=>e.oninput=()=>e.classList.remove('ko'));
   $('.v',h).onclick=()=>{if(N.some(e=>!e.value.trim())){f.className='fb in';f.textContent='Complète d’abord toutes les cases.';return}
     const w=N.filter((e,i)=>{const k=Math.abs(val(e)-ans[i])>.001||isNaN(val(e));e.classList.toggle('ko',k);return k});
-    if(!w.length){win(id);ok()}else{fail++;f.className='fb ko';f.innerHTML=(w.length>1?w.length+' nombres sont à revoir.':'Un nombre est à revoir.')+'<br>'+hint;if(fail>1)$('.s',h).hidden=false}};
-  $('.s',h).onclick=()=>{win(id);ok()};if(done[id])ok()}
+    essai(id,!w.length);if(!w.length){win(id);ok()}else{fail++;f.className='fb ko';f.innerHTML=(w.length>1?w.length+' nombres sont à revoir.':'Un nombre est à revoir.')+'<br>'+hint;if(fail>1)$('.s',h).hidden=false}};
+  $('.s',h).onclick=()=>{vu(id);win(id);ok()};if(done[id])ok()}
 /* mot mystère : une étoile s'éteint à chaque erreur */
 function mystere(id,mot,indice,expl){const h=$('#'+id);let T=new Set(),V=7;
   h.innerHTML='<div class="pend"><div class="vie" role="status"></div><div class="mot"></div><div class="cla"></div></div><div class="fb in"></div><div class="row"><button class="btn g">Nouvel essai</button></div>';
@@ -559,7 +603,7 @@ function mystere(id,mot,indice,expl){const h=$('#'+id);let T=new Set(),V=7;
     $('.mot',h).innerHTML=[...mot].map(l=>`<span>${fin||T.has(l)?l:''}</span>`).join('');
     $('.cla',h).innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>`<button data-l="${l}" class="${T.has(l)&&mot.includes(l)?'y':''}" ${T.has(l)||fin||ko?'disabled':''}>${l}</button>`).join('');
     R.hidden=fin||!ko;$('.cla',h).hidden=!!fin;f.className='fb '+(fin?'ok':ko?'ko':'in');f.innerHTML=fin?expl:ko?'Toutes les étoiles sont éteintes.<br>Recommence : la première et la dernière lettre te sont offertes.':indice;return fin};
-  $('.cla',h).onclick=e=>{const b=e.target.closest('button');if(!b)return;T.add(b.dataset.l);if([...mot].every(l=>T.has(l)))win(id);ren()};
+  $('.cla',h).onclick=e=>{const b=e.target.closest('button');if(!b)return;T.add(b.dataset.l);const g=[...mot].every(l=>T.has(l));if(g||err()===V)essai(id,g);if(g)win(id);ren()};
   $('button',R).onclick=()=>{T=new Set([mot[0],mot[mot.length-1]]);ren()};ren()}
 
 function order(id,good,bad,expl,hint){const h=$('#'+id),all=[...good,...bad],mix=all.map((t,i)=>[i,(i*5+4)%all.length+((i*3)%7)/10]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);let L=[],fail=0;
@@ -570,9 +614,9 @@ function order(id,good,bad,expl,hint){const h=$('#'+id),all=[...good,...bad],mix
   K.onclick=e=>{const b=e.target.closest('button');if(b){L.push(+b.dataset.i);ren()}};
   const ok=()=>{L=good.map((_,i)=>i);ren();K.hidden=true;$('.row',h).hidden=true;f.className='fb ok';f.innerHTML=expl};
   $('.v',h).onclick=()=>{const n=L.findIndex((x,i)=>x!==i);
-    if(n<0&&L.length===good.length){win(id);ok()}
+    essai(id,n<0&&L.length===good.length);if(n<0&&L.length===good.length){win(id);ok()}
     else{fail++;f.className='fb ko';f.innerHTML=(n<0?'Le début est juste, mais il manque des étapes.':`L’étape ${n+1} n’est pas à sa place.`)+'<br>'+hint;if(fail>1)$('.s',h).hidden=false}};
-  $('.s',h).onclick=()=>{win(id);ok()};
+  $('.s',h).onclick=()=>{vu(id);win(id);ok()};
   ren();if(done[id])ok()}
 
 /* ---------- intersections ---------- */
@@ -788,19 +832,18 @@ $('#tabs').innerHTML=NAV.map(([i,t,w])=>`<button role="tab" data-go="${i}"><i cl
 /* pied de chaque étape */
 SEC.forEach((id,i)=>{const n=SEC[i+1],w=n&&WO.find(w=>w[3].includes(n));$('#'+id).insertAdjacentHTML('beforeend',`<div class="fin"><div class="perso ${['fille','garcon','chouette','magicien'][i%4]}"></div><p>${n?'Étape parcourue ?<br>Vérifie que toutes tes étoiles sont gagnées, puis continue.':'Tu es au bout du voyage.<br>Consulte ton parcours pour voir tes sceaux.'}</p>${n?`<button class="btn" data-go="${n}">${w?(w[3][0]===n?'Vers '+w[1].replace(/^L/,'l'):'Étape suivante'):'Vers les défis'}</button>`:''}<button class="btn g" data-go="accueil">Retour à la carte</button></div>`)});
 const ST={act1:'1. La clairière',act2:'2. Le bassin',act3:'3. Les arches'};
-function show(id,scroll){$('#toast').hidden=true;if(!ALL.includes(id))id='accueil';ALL.forEach(i=>$('#'+i).hidden=i!==id);
+function show(id,scroll){$('#toast').hidden=true;if(!ALL.includes(id)||(SEC.includes(id)&&!ouverte(id)))id='accueil';ICI=id;ALL.forEach(i=>$('#'+i).hidden=i!==id);
   const w=WO.find(w=>w[3].includes(id)),tid=w?w[3][0]:id,B=$('#ban');B.hidden=id==='accueil';
   const v=w||({defis:[0,'Défis et quêtes',0,[],0,[975,430,235,180],0,'Les îles t’ont tout appris.<br>À toi de choisir la bonne droite.'],bilan:[0,'Le Grimoire des Formules',0,[],0,[215,440,170,130],0,'Tout ce qu’il faut retenir,<br>rassemblé dans un seul livre.'],parcours:[0,'Mon Parcours',0,[],0,[378,492,250,140],0,'Tes étoiles et tes sceaux,<br>île après île.']})[id];
-  if(v){const[x,y,a,b]=v[5],pe={foret:'foret',pic:'ile-pic',sanct:'ile-sanct',vallee:'ile-vallee',ile:'ile-ile',defis:'defis',bilan:'livre',parcours:'magicien'}[w?w[0]:id];B.innerHTML=`<div><h2>${v[1]}</h2><p>${v[7]}</p>${v[3].length>1?`<div class="steps">${v[3].map(s=>`<button data-go="${s}" aria-current="${s===id}">${ST[s]}</button>`).join('')}</div>`:''}</div>${pe&&id!=='euler'?`<div class="perso ${pe}" style="height:min(38vw,${w?290:270}px)"></div>`:`<div class="isl im" style="aspect-ratio:${a}/${b};background-size:${134400/a}% auto;background-position:${x/(1344-a)*100}% ${y/(756-b)*100}%"></div>`}`}
+  if(v){const[x,y,a,b]=v[5],pe={foret:'foret',pic:'ile-pic',sanct:'ile-sanct',vallee:'ile-vallee',ile:'ile-ile',defis:'defis',bilan:'livre',parcours:'magicien'}[w?w[0]:id];B.innerHTML=`<div><h2>${v[1]}</h2><p>${v[7]}</p>${v[3].length>1?`<div class="steps">${v[3].map(s=>`<button data-go="${s}" class="${ouverte(s)?'':'clos'}" aria-current="${s===id}">${ouverte(s)?'':'🔒 '}${ST[s]}</button>`).join('')}</div>`:''}</div>${pe&&id!=='euler'?`<div class="perso ${pe}" style="height:min(38vw,${w?290:270}px)"></div>`:`<div class="isl im" style="aspect-ratio:${a}/${b};background-size:${134400/a}% auto;background-position:${x/(1344-a)*100}% ${y/(756-b)*100}%"></div>`}`}
   $$('#tabs button').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===tid));
   const t=$(`#tabs [data-go=${tid}]`),h=$('#tabs');h.scrollLeft=t.offsetLeft-h.clientWidth/2+t.clientWidth/2;if(scroll)scrollTo(0,0)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){try{location.hash=b.dataset.go}catch(x){}show(b.dataset.go,1);if(b.dataset.at)$('#'+b.dataset.at).scrollIntoView()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const g=b.dataset.go;if(SEC.includes(g)&&!ouverte(g)){verrou(g);return}try{location.hash=g}catch(x){}show(b.dataset.go,1);if(b.dataset.at)$('#'+b.dataset.at).scrollIntoView()}});
 /* chaque plan affiche l'état réel de l'aide quand on change d'étape */
 addEventListener('hashchange',()=>$$('.bd').forEach(b=>{const x=b.parentNode.parentNode.b||b.parentNode.b;if(x&&!x.o.demo){x.ren();x.bar()}}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-const pop=(b,p)=>b.onclick=()=>{const o=p.hidden;$('#cp').hidden=$('#rzp').hidden=true;p.hidden=!o;b.setAttribute('aria-expanded',o)};
-pop($('#cb'),$('#cp'));pop($('#rz'),$('#rzp'));$('#rzn').onclick=()=>$('#rzp').hidden=true;
-$('#rzy').onclick=()=>{done={};save();$('#rzp').hidden=true;build();marks();show('accueil',1)};
+const pop=(b,p)=>b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o)};
+pop($('#cb'),$('#cp'));
 const R=document.documentElement;let cf={s:'1'};try{cf=JSON.parse(localStorage.getItem(KEY+'-lecture'))||cf}catch(e){}
 const conf=()=>{R.style.setProperty('--sc',cf.s);R.dataset.font=cf.f?1:0;R.dataset.space=cf.e?1:0;$$('#cs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cf.s));$('#cf').setAttribute('aria-pressed',!!cf.f);$('#ce').setAttribute('aria-pressed',!!cf.e);try{localStorage.setItem(KEY+'-lecture',JSON.stringify(cf))}catch(e){}};
 $('#cs').onclick=e=>{const b=e.target.closest('button');if(b){cf.s=b.dataset.v;conf()}};$('#cf').onclick=()=>{cf.f=!cf.f;conf()};$('#ce').onclick=()=>{cf.e=!cf.e;conf()};conf();
@@ -857,13 +900,13 @@ function build(){
  const cons=(host,t,objs,no,extra)=>{const h=$(host);h.innerHTML='<div></div><div class="row"><button class="btn">Vérifier ma construction</button></div><div class="fb" aria-live="polite"></div>';
   let ver;const b=new Board(h.firstChild,{objs,verif:()=>{ver();return f.innerHTML},tools:TT.filter(k=>!no.includes(k)),names:['I','J','K']}),f=$('.fb',h);h.b=b;
   b.o.change=()=>{f.innerHTML='';f.className='fb'};
-  ver=()=>{const s=b.med(0),nm=objs[1].n+objs[2].n,ko=x=>{f.className='fb ko';f.innerHTML=x};
+  ver=()=>{const s=b.med(0),nm=objs[1].n+objs[2].n,ko=x=>{if(s.any)essai(t,0);f.className='fb ko';f.innerHTML=x};
    if(!s.any)return ko('Aucune droite n’est encore tracée.<br>Place un instrument, puis utilise le crayon.');
    if(!s.ok)return ko(s.milieu?`Ta droite passe par le milieu de [${nm}].<br>Mais elle n’est pas perpendiculaire à [${nm}].`:s.perp?`Ta droite est perpendiculaire à [${nm}].<br>Mais elle ne passe pas par le milieu de [${nm}].`:`Cette droite n’est pas la médiatrice de [${nm}].<br>Contrôle le milieu et la perpendicularité.`);
    const x=extra&&extra(b,s);if(x)return ko(x);
    if(!s.both)return ko(`C’est le bon alignement.<br>Une médiatrice est une droite : prolonge-la de l’autre côté de [${nm}] avec la règle.`);
    if(!b.objs.some(o=>o.t==='rt')||!b.objs.some(o=>o.t==='tk'))return ko('La droite est juste.<br>Il manque des codages : l’angle droit et les longueurs égales.');
-   f.className='fb ok';f.innerHTML=`Bravo !<br>Tu as construit la médiatrice de [${nm}] et ta figure est bien codée.`;win(t)};
+   f.className='fb ok';f.innerHTML=`Bravo !<br>Tu as construit la médiatrice de [${nm}] et ta figure est bien codée.`;essai(t,1);win(t)};
   $('.row .btn',h).onclick=ver};
  const a6=P(6,8),t6=-8*deg,b6=at(a6,t6,8),lab=(p,n,dx,dy)=>({t:'pt',x:p.x,y:p.y,n,dx,dy});
  cons('#b6','a6',[segO(a6,b6),lab(a6,'A',-.45,-.4),lab(b6,'B',.45,-.4)],['cp']);
@@ -906,7 +949,7 @@ function build(){
    const all=L.every(x=>x[1]),nv=L.find((x,i)=>x[1]&&avant[i]===false);avant=L.map(x=>x[1]);
    const sans=want.cp&&!cp&&L.slice(1,4).some(x=>x[1]);
    if(all)b.msg='Bravo, la figure est complète !';else if(nv&&!b.msg&&!sans)b.msg='✓ '+nv[0]+' : c’est validé.';else if(sans)b.msg='La première médiatrice doit être obtenue au compas : trace des arcs qui se coupent en deux points.';
-   if(b.msg){b.garde=b.msg}$('.fb',h).innerHTML=all?want.txt:'';if(all)win(t)};b.o.change=up;up();b.garde='';b.msg='';b.bar()};
+   if(b.msg){b.garde=b.msg}$('.fb',h).innerHTML=all?want.txt:'';if(all){essai(t,1);win(t)}};b.o.change=up;up();b.garde='';b.msg='';b.bar()};
  trib('#bb1','b1',[P(8.6,12.4),P(17.1,12.9),P(11.6,5.7)],['A','B','C'],'O',{cp:1,lock:1,W:26,H:18,txt:'Bravo !<br>Tu as construit les trois médiatrices et leur point d’intersection O.<br>La figure de la question 2 est apparue.'});
  const T2=()=>[P(4.500,8.6),P(13,9.2),P(7.2,2)];
  dyn($('#fb2'),18,11,T2(),drawTri({w:18,h:11}));
@@ -1107,7 +1150,82 @@ function build(){
  $('#g3').innerHTML=sm([P(1.9,6),P(7.1,6),P(4.5,6-5.2*Math.sqrt(.75))],'<b>Équilatéral</b><br>Chaque médiatrice passe par le sommet opposé.')+sm([P(2.7,6.4),P(6.3,6.4),P(4.5,1.2)],'<b>Isocèle</b><br>La médiatrice de la base passe par le sommet principal.')+sm([P(1.8,6),P(7.2,6),P(1.8,2.2)],'<b>Rectangle</b><br>Le centre du cercle circonscrit est le milieu de l’hypoténuse.<br>L’hypoténuse est un diamètre du cercle.');
 }
 const hauteur=()=>document.documentElement.style.setProperty('--hh',$('header').offsetHeight+'px');hauteur();addEventListener('resize',()=>{hauteur();setTimeout(hauteur,300)});document.addEventListener('click',()=>requestAnimationFrame(hauteur));document.fonts?.ready.then(hauteur);
-build();marks();show(location.hash.slice(1));
+build();marks();show('accueil');
+
+/* ---------- fenêtres ---------- */
+const DL=$('#dlg'),dlg=(h,large)=>{const d=DL.firstChild;d.className=large?'wide':'';d.innerHTML=h;DL.hidden=false;DL.scrollTop=0;$$('[data-x]',d).forEach(b=>b.onclick=ferme);return d},ferme=()=>{DL.hidden=true;DL.firstChild.innerHTML=''};
+const couv=v=>{$('#cover').hidden=!v;if(v){ferme();$$('.bd.big').forEach(b=>b.classList.remove('big'));document.body.classList.remove('zoom')}};
+const sec=(id,n)=>`<input id="${id}" class="pin sec" maxlength="${n}" autocomplete="off" autocapitalize="characters" spellcheck="false"`;
+const entree=(d,f)=>$$('input',d).forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();f()}}));
+function ouvreEq(id){cur=id;PROF='';E=id?charge(id):vide();done=E.done;LAST=Date.now();$$('.bd.big').forEach(b=>b.classList.remove('big'));document.body.classList.remove('zoom');build();marks();try{history.replaceState(null,'','#accueil')}catch(e){}show('accueil',1)}
+
+/* partie fermée : seul le code de l'enseignant l'ouvre avant l'heure */
+function verrou(id){const i=SEC.indexOf(id),[a,b]=cnt(SEC[i-1]);
+  const d=dlg(`<h2>🔒 ${NOMP[id]}</h2><p>${OUVERTURE==='auto'?`Cette partie est encore fermée.<br>Termine d’abord : <b>${NOMP[SEC[i-1]]}</b> (${a} étoile${a>1?'s':''} sur ${b}).`:'Appelle ton professeur pour ouvrir cette partie.'}</p>
+   <h3>Réservé à l’enseignant</h3><label for="vc">Code d’ouverture de la partie</label>${sec('vc',7)}><p class="err" id="ve" role="alert"></p><div class="row"><button class="btn" id="vo">Ouvrir la partie</button><button class="btn g" data-x>Retour</button></div>`);
+  const go=()=>{if(hsh('v|'+net($('#vc').value))!==HOUV[id]){$('#vc').value='';$('#ve').textContent='Code incorrect.';return}
+    E.open[id]=Date.now();save();marks();ferme();envoi('ouverture',id);try{location.hash=id}catch(e){}show(id,1);toast('🔓 Partie ouverte !<br>'+NOMP[id])};
+  $('#vo').onclick=go;entree(d,go)}
+
+/* choix de l'équipe */
+function choix(){cur=null;PROF='';const cl=[...new Set(EQ.map(m=>m.classe))].sort();
+  const d=dlg(`<h2>Qui part à l’aventure ?</h2>${EQ.length?`<p>Choisis ton équipe pour reprendre là où tu t’es arrêté.</p>${cl.map(c=>`<h3>${esc(c)}</h3><div class="eqs">${EQ.filter(m=>m.classe===c).map(m=>`<button data-e="${m.id}">${esc(nomEq(m))}<small>★ ${Object.keys(charge(m.id).done).length}/${$$('.q').length}</small></button>`).join('')}</div>`).join('')}`:'<p>Aucune équipe n’est encore inscrite sur cette tablette.</p>'}
+   <div class="row" style="margin-top:22px"><button class="btn" id="ne">Inscrire une nouvelle équipe</button><button class="btn g" id="rc">Retour</button></div>`);
+  $$('[data-e]',d).forEach(b=>b.onclick=()=>codeEq(b.dataset.e));$('#ne').onclick=inscrire;$('#rc').onclick=()=>couv(1)}
+function inscrire(){const el=n=>`<div class="elv"><b>Élève ${n}${n>1?' (facultatif)':''}</b><div><label for="p${n}">Prénom</label><input id="p${n}" maxlength="25" autocomplete="off" spellcheck="false"></div><div><label for="n${n}">Nom</label><input id="n${n}" maxlength="25" autocomplete="off" spellcheck="false"></div></div>`;
+  const d=dlg(`<h2>Nouvelle équipe</h2>${el(1)}${el(2)}<label for="cl">Classe</label><select id="cl"><option value="">Choisis ta classe</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+   <label for="tc" style="margin-top:14px">Code secret de l’équipe</label><p style="margin:0 0 6px">Choisis 4 chiffres et retiens-les bien.<br>Ils te seront demandés à chaque séance.</p><input id="tc" class="pin" maxlength="4" inputmode="numeric" autocomplete="off"><p class="err" id="ie" role="alert"></p>
+   <div class="row"><button class="btn" id="io">Créer l’équipe et commencer</button><button class="btn g" id="ir">Retour</button></div>`);
+  const v=i=>$('#'+i).value.trim().replace(/\s+/g,' '),er=t=>$('#ie').textContent=t;
+  $('#tc').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');$('#ir').onclick=choix;
+  const go=()=>{const mem=[[v('p1'),v('n1')],[v('p2'),v('n2')]],c=v('cl'),k=v('tc');
+    if(!mem[0][0]||!mem[0][1])return er('Écris le prénom et le nom de l’élève 1.');
+    if(!mem[1][0]!==!mem[1][1])return er('Élève 2 : écris le prénom et le nom, ou laisse les deux cases vides.');if(!mem[1][0])mem.pop();
+    if(!c)return er('Choisis ta classe.');if(!/^\d{4}$/.test(k))return er('Choisis un code de 4 chiffres.');
+    const m={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),mem,classe:c,code:k},n=nomEq(m).toLowerCase();
+    if(EQ.some(x=>x.classe===c&&nomEq(x).toLowerCase()===n))return er('Cette équipe existe déjà : touche Retour et choisis-la dans la liste.');
+    EQ.push(m);ecrire(EK+'-equipes',EQ);ouvreEq(m.id);save();couv(0);envoi('equipe');
+    dlg(`<h2>Bienvenue, ${esc(mem.map(x=>x[0]).join(' et '))} !</h2><p>Chaque question réussie te donne une <b>étoile</b>.<br>Quand une partie est terminée, la suivante s’ouvre.</p><p>Ton code secret : <b style="font-size:1.4em;letter-spacing:.15em">${k}</b><br>Note-le dans ton cahier.</p><p>À la fin de la séance, touche « C’est fini pour aujourd’hui ».</p><div class="row"><button class="btn" data-x>C’est parti !</button></div>`)};
+  $('#io').onclick=go;entree(d,go)}
+function codeEq(id){const m=EQ.find(x=>x.id===id);let n=0;
+  const d=dlg(`<h2>${esc(nomEq(m))}</h2><p>${esc(m.classe)}</p><label for="ec">Code secret de l’équipe</label><input id="ec" class="pin sec" maxlength="4" inputmode="numeric" autocomplete="off"><p class="err" id="ee" role="alert"></p><div class="row"><button class="btn" id="eo">Entrer</button><button class="btn g" id="er">Retour</button></div>`);
+  const go=()=>{if($('#ec').value.trim()===m.code){ouvreEq(id);ferme();couv(0);envoi('retour');return}$('#ec').value='';$('#ee').textContent=++n>2?'Code incorrect. Demande de l’aide à ton professeur.':'Code incorrect, réessaie.'};
+  $('#eo').onclick=go;$('#er').onclick=choix;entree(d,go);$('#ec').focus()}
+$('#entrer').onclick=choix;
+$('#eqb').onclick=()=>{const p=PROF;save();if(!p)envoi('fin');couv(1);ouvreEq(null);if(!p)choix()};
+$('#bye').onclick=()=>{save();if(!PROF)envoi('fin');const m=EQ.find(x=>x.id===cur),n=cnt(...SEC);couv(1);ouvreEq(null);if(m)dlg(`<h2>À bientôt !</h2><p>Le travail de <b>${esc(nomEq(m))}</b> est enregistré sur cette tablette.<br>★ ${n[0]} étoile${n[0]>1?'s':''} sur ${n[1]}.</p><p>La prochaine fois, reprends la même tablette et entre ton code secret.</p><div class="row"><button class="btn" data-x>Fermer</button></div>`)};
+
+/* espace enseignant */
+document.addEventListener('click',e=>{if(e.target.closest('[data-ens]'))PROF?panneau():enseignant()});
+function enseignant(){const d=dlg(`<h2>Espace enseignant</h2><label for="ac">Code enseignant</label>${sec('ac',12)}><p class="err" id="ae" role="alert"></p><div class="row"><button class="btn" id="ao">Entrer</button><button class="btn g" data-x>Retour</button></div>`);
+  const go=()=>{const c=net($('#ac').value);if(hsh('v|'+c)!==HPROF){$('#ac').value='';$('#ae').textContent='Code incorrect.';return}save();panneau(c)};$('#ao').onclick=go;entree(d,go);$('#ac').focus()}
+const duree=t=>{const m=Math.round((t||0)/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+function panneau(c=PROF){const tot=$$('.q').length,L=EQ.slice().sort((a,b)=>(a.classe+nomEq(a)).localeCompare(b.classe+nomEq(b)));
+  const d=dlg(`<h2>Espace enseignant</h2><div class="row"><button class="btn" id="pv">Visiter avec tout ouvert</button><button class="btn g" data-x>Fermer</button></div>
+   <h3>Codes d’ouverture des parties</h3><p>L’élève touche la partie fermée, puis vous saisissez le code. Il reste masqué pendant la saisie.<br>Les codes sont les mêmes pour toutes les équipes et toutes les tablettes.</p><div class="scroll"><table class="pt"><tr><th>Partie</th><th>Code</th></tr>${SEC.slice(1).map(i=>{const k=codeDe(i,c);return `<tr><td>${NOMP[i]}</td><td><code>${k.slice(0,3)}-${k.slice(3)}</code></td></tr>`}).join('')}</table></div>
+   <h3>Équipes de cette tablette</h3>${L.length?`<div class="scroll"><table class="pt"><tr><th>Classe</th><th>Équipe</th><th>Code secret</th><th>Étoiles</th><th>Erreurs</th><th>Corrections vues</th><th>Temps</th><th></th></tr>${L.map(m=>{const x=charge(m.id),k=Object.values(x.k);return `<tr><td>${esc(m.classe)}</td><td>${esc(nomEq(m))}</td><td>${m.code}</td><td>${Object.keys(x.done).length}/${tot}</td><td>${k.reduce((a,y)=>a+y[0]-y[1],0)}</td><td>${Object.keys(x.vu).length}</td><td>${duree(x.t)}</td><td><button data-sup="${m.id}">Supprimer</button></td></tr>`}).join('')}</table></div>`:'<p>Aucune équipe.</p>'}
+   <h3>Suivi Google Sheets</h3><p>${SUIVI_URL?'L’adresse du suivi est inscrite dans le fichier.':'Aucune adresse n’est encore inscrite dans le fichier. Vous pouvez en régler une pour cette tablette seulement.'}</p><label for="su">Adresse de l’application Web (…/exec)</label><input id="su" value="${esc(adr())}" autocomplete="off" spellcheck="false"><div class="row"><button class="btn g" id="se">Enregistrer et tester</button><span id="st" role="status"></span></div>`,1);
+  $('#pv').onclick=()=>{ouvreEq(null);PROF=c;marks();show('accueil',1);ferme();couv(0)};
+  $$('[data-sup]',d).forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer ?';b.style.color='#B3261E';return}const id=b.dataset.sup;EQ=EQ.filter(m=>m.id!==id);ecrire(EK+'-equipes',EQ);try{localStorage.removeItem(EK+':'+id)}catch(e){}if(cur===id){ouvreEq(null);couv(1)}panneau(c)});
+  $('#se').onclick=()=>{const u=$('#su').value.trim(),o=$('#st');if(u&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){o.textContent='L’adresse doit commencer par https://script.google.com et finir par /exec.';return}
+    ecrire(EK+'-suivi',u===SUIVI_URL?'':u);if(!u){o.textContent='Suivi désactivé sur cette tablette.';return}o.textContent='Test en cours…';fetch(u).then(x=>x.json()).then(x=>o.textContent=x.ok?'Connexion réussie.':'Réponse inattendue du tableur.').catch(()=>o.textContent='Connexion impossible. Vérifiez l’adresse, l’accès « Tout le monde » et la connexion Internet.')}}
+
+/* ---------- envoi au tableur ---------- */
+function adr(){return lire(EK+'-suivi','')||SUIVI_URL}
+let FILE=lire(EK+'-file',[]),occ=false,LAST=Date.now();
+function envoi(type,partie=''){if(PROF||!cur||!adr())return;const m=EQ.find(x=>x.id===cur);if(!m)return;
+  const parts={};SEC.forEach(i=>parts[i]=cnt(i)[0]);
+  /* chaque envoi contient tout l'état : les anciens états en attente deviennent inutiles, sauf les étapes du journal */
+  FILE=FILE.filter(x=>x.id!==cur||!['etoile','temps','retour'].includes(x.type));
+  FILE.push({t:Date.now(),id:cur,classe:m.classe,eleves:m.mem,type,partie,ici:SEC.includes(ICI)?ICI:'',parts,ouv:Object.keys(E.open),k:E.k,vu:Object.keys(E.vu),tt:E.t,pt:E.pt});
+  FILE=FILE.slice(-150);ecrire(EK+'-file',FILE);vider()}
+function vider(){const u=adr();if(!u||!FILE.length||occ)return;occ=true;const lot=FILE.slice(0,20);
+  fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lot)}).then(()=>{FILE=FILE.filter(x=>!lot.includes(x));ecrire(EK+'-file',FILE);occ=false;if(FILE.length)vider()}).catch(()=>{occ=false})}
+setInterval(vider,60000);addEventListener('online',vider);vider();
+/* temps de travail : compté seulement si l'écran a été touché dans les 2 dernières minutes */
+['pointerdown','keydown'].forEach(v=>document.addEventListener(v,()=>LAST=Date.now(),{passive:true,capture:true}));
+let tic=0;setInterval(()=>{if(!cur||PROF||document.visibilityState!=='visible'||Date.now()-LAST>120000)return;E.t+=30;if(SEC.includes(ICI))E.pt[ICI]=(E.pt[ICI]||0)+30;save();if(++tic%10===0)envoi('temps')},30000);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!DL.hidden&&$('[data-x]',DL))ferme()});
 }
 </script>
 </body>
