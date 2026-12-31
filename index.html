@@ -421,8 +421,11 @@ summary{cursor:pointer;font-family:var(--fh);font-weight:600;color:var(--vi);min
 </section>
 
 <section id="parcours" hidden>
-  <h2 class="act">Mon parcours</h2>
-  <p id="ptx"></p><div id="plist"></div>
+  <h2 class="act">Mon suivi</h2>
+  <p id="ptx"></p>
+  <h3 class="sv">Mes compétences</h3><div id="scomp"></div>
+  <h3 class="sv">Mes résultats, partie par partie</h3><div id="spart"></div>
+  <h3 class="sv">Mes îles et mes sceaux</h3><div id="plist"></div>
   <p style="text-align:right;margin-top:26px"><button class="ens" style="color:var(--mut)" data-ens>Réservé à l’enseignant</button></p>
 </section>
 
@@ -458,6 +461,13 @@ summary{cursor:pointer;font-family:var(--fh);font-weight:600;color:var(--vi);min
 #dlg label{display:block;font-weight:700;margin-top:8px}#dlg input,#dlg select{display:block;width:100%;min-height:46px;font:inherit;font-size:max(16px,1.05rem);color:var(--ink);background:#fff;border:2px solid #C48E56;border-radius:10px;padding:6px 12px}
 #dlg .pin{max-width:200px;letter-spacing:.25em;text-align:center;font-weight:700}#dlg .sec{-webkit-text-security:disc}
 #dlg .err{color:var(--re);font-weight:700;min-height:1.5em}#dlg .elv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px;border-left:4px solid var(--or);padding-left:14px;margin:12px 0}#dlg .elv b{grid-column:1/-1;color:var(--ord)}
+.sv{font:600 1.3rem/1.2 var(--fp);text-transform:uppercase;color:#6B4226;margin:28px 0 10px}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.cp{background:#fff;border:2px solid var(--li);border-radius:14px;padding:12px 16px}.cp b{display:block;line-height:1.3}.cp .tx{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.cp .tx strong{font:700 1.5rem/1 var(--fh)}.cp small,.nt{color:var(--mut);font-size:.95rem;line-height:1.45}
+.jg{height:10px;border-radius:9px;background:#E9E2D2;overflow:hidden;margin:8px 0}.jg i{display:block;height:100%;background:var(--c)}
+.nv{display:inline-block;border-radius:99px;padding:3px 12px;font-weight:700;font-size:.95rem;border:2px solid var(--c);background:var(--b);color:var(--t)}
+.n0{--c:#A9A2B5;--b:#F0EDF3;--t:#4F4960}.n1{--c:#B3261E;--b:#FBE5E2;--t:#8E1C16}.n2{--c:#D08A12;--b:#FDF0CF;--t:#7A4A00}.n3{--c:#5E9E4B;--b:#EAF5E3;--t:#2C6420}.n4{--c:#1F6F25;--b:#CFE8C6;--t:#144D19}
+.pt td.n,.pt th.n{text-align:center;white-space:nowrap}.pt tr.tt td{font-weight:700;background:var(--ors);border-top:2px solid #C48E56}.pt tr.zz td{color:var(--mut)}
+.scroll{overflow-x:auto;max-width:100%}#spart td.n:last-child{white-space:normal}@media(max-width:600px){.pt th,.pt td{padding:6px 4px;font-size:.85rem}}
 .eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}.eqs button{border:2px solid #C48E56;background:linear-gradient(#845C3A,#5C3A24);color:#FCEED0;border-radius:12px;padding:10px 14px;min-height:62px;text-align:left;line-height:1.3}.eqs small{display:block;color:#F6DDA6}
 .pt{width:100%;border-collapse:collapse}.pt th{background:#6B4226;color:#FCEED0;text-align:left;font-family:var(--fp)}.pt th,.pt td{padding:7px 10px;border-bottom:1px solid var(--li)}.pt code{font:700 1.15rem/1 Menlo,Consolas,monospace;letter-spacing:.08em}.pt button{border:2px solid #C48E56;background:#fff;border-radius:8px;min-height:40px;padding:2px 10px}
 #tabs button.clos{color:#D5C6B4}#tabs button.clos .ico{filter:grayscale(1) brightness(.6)}#tabs button.clos::after{background:linear-gradient(#5B5048,#3E342E)}.map .tag.clos{background:#2B2B38;border-color:#8D8794;color:#D5D0DC}.steps button.clos,.go.clos{opacity:.65}
@@ -540,10 +550,21 @@ const cnt=(...L)=>{const q=L.flatMap(id=>$$('#'+id+' .q'));return[q.filter(x=>do
 const NOMP={act1:'La Forêt – 1. La clairière',act2:'La Forêt – 2. Le bassin',act3:'La Forêt – 3. Les arches',pic:'Le Pic des Hauteurs',sanct:'Le Sanctuaire de l’Aire',act6:'La Vallée des Médianes',act4:'L’Île des Triangles Particuliers',euler:'La Droite d’Euler',defis:'Défis et quêtes'};
 const finie=id=>{const[a,b]=cnt(id);return a===b};
 const ouverte=id=>{const i=SEC.indexOf(id);return !!PROF||i<1||!!E.open[id]||(OUVERTURE==='auto'&&finie(SEC[i-1]))};
+/* ---------- suivi : résultats et compétences ----------
+   bonnes réponses = questions réussies sans la correction ; taux = bonnes réponses ÷ (bonnes réponses + erreurs) */
+const COMP=[["co", "Je fais appel à mes connaissances", ["a1", "a2", "h4", "h0", "h12", "h9", "h6", "h15", "m2", "m4", "m6", "u1", "m7", "d1", "d2", "d3"]], ["cj", "J’émets une conjecture", ["a3", "a4", "b2", "b3", "h10", "h13", "h17", "h8", "h1", "h2", "m1", "u2", "u3", "u4", "e2", "e4", "e6", "e7", "e9", "e10"]], ["re", "Je représente des objets géométriques", ["a6", "a7", "b1", "h7", "h11", "h16", "e1", "e3", "e5", "m5", "e8", "d4"]], ["de", "Je démontre pour parvenir à une conclusion", ["a5", "a8", "b4", "c1", "c2", "c3", "h14", "h3", "h5", "m3"]]];
+const NIV=[[80,'Très bonne maîtrise',4],[60,'Bonne maîtrise',3],[40,'Maîtrise fragile',2],[0,'Maîtrise insuffisante',1]],NMIN=3;
+const stat=(L,e=E)=>{let v=0,b=0,n=0;L.forEach(q=>{const k=e.k[q];if(k&&k[0]){v+=k[0];b+=k[1];n++}});return{b,er:v-b,n,p:v?Math.round(100*b/v):null}};
+const niveau=x=>x.n<NMIN?['Pas encore évaluée',0]:NIV.find(z=>x.p>=z[0]).slice(1);
+const qde=id=>$$('#'+id+' .q').map(q=>q.dataset.t),tps=t=>!t?'–':t<60?'moins de 1 min':duree(t),pct=p=>p===null?'–':p+' %';
+const hComp=e=>`<div class="cps">${COMP.map(([,n,L])=>{const x=stat(L,e),[t,c]=niveau(x);return `<div class="cp n${c}"><b>${n}</b><div class="tx"><strong>${pct(x.p)}</strong><span class="nv">${t}</span></div><div class="jg"><i style="width:${x.p||0}%"></i></div><small>${x.b} bonne${x.b>1?'s':''} réponse${x.b>1?'s':''}, ${x.er} erreur${x.er>1?'s':''}.<br>${x.n} question${x.n>1?'s':''} travaillée${x.n>1?'s':''} sur ${L.length}.</small></div>`}).join('')}</div><p class="nt" style="margin-top:10px">Le niveau s’affiche à partir de ${NMIN} questions travaillées.</p>`;
+const hPart=e=>{const li=(n,x,t,m,c)=>`<tr class="${c}"><td>${n}</td><td class="n">${x.b} sur ${m}</td><td class="n">${x.er}</td><td class="n">${pct(x.p)}</td><td class="n">${tps(t)}</td></tr>`,A=SEC.flatMap(qde);
+  return `<div class="scroll"><table class="pt"><tr><th>Partie</th><th class="n">Bonnes<br>réponses</th><th class="n">Erreurs</th><th class="n">Taux de<br>réussite</th><th class="n">Temps</th></tr>${SEC.map(i=>{const L=qde(i),x=stat(L,e);return li(NOMP[i],x,e.pt[i],L.length,x.n?'':'zz')}).join('')}${li('Total',stat(A,e),SEC.reduce((a,i)=>a+(e.pt[i]||0),0),A.length,'tt')}</table></div><p class="nt">Taux de réussite = bonnes réponses ÷ (bonnes réponses + erreurs).<br>Une question terminée grâce à la correction donne une étoile, mais elle n’est pas comptée dans les bonnes réponses.</p>`};
+const suivi=()=>{$('#scomp').innerHTML=hComp(E);$('#spart').innerHTML=hPart(E)};
 const full=w=>{const[a,b]=cnt(...w[3]);return a===b};
 const gem=(c,on=1)=>`<svg viewBox="0 0 44 44" class="${on?'':'off'}" aria-hidden="true"><path d="M22 2 41 15 34 38H10L3 15Z" fill="${c}" stroke="#F2CC6B" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 2 14 17H30ZM3 15l11 2-4 21M41 15l-11 2 4 21M14 17l8 21 8-21" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-opacity=".7"/></svg>`;
 const ICO={accueil:'im',foret:'foret',pic:'ile-pic',sanct:'ile-sanct',vallee:'ile-vallee',ile:'ile-ile',euler:'im rond',defis:'rouleau',bilan:'livre',parcours:'magicien'};
-const NAV=[['accueil','Carte'],...WO.map(w=>[w[3][0],w[2],w]),['defis','Défis'],['bilan','Grimoire'],['parcours','Parcours']];
+const NAV=[['accueil','Carte'],...WO.map(w=>[w[3][0],w[2],w]),['defis','Défis'],['bilan','Grimoire'],['parcours','Suivi']];
 function marks(){$$('.q').forEach(q=>{q.classList.toggle('done',!!done[q.dataset.t]);q.classList.toggle('lock',!!q.dataset.need&&!done[q.dataset.need])});
   const[a,b]=cnt(...SEC),n=WO.filter(full).length,p=a/b*100+'%',rg=a===b?'Maître des triangles':n>2?'Géomètre':n?'Compagnon':'Apprenti';
   $('#rang').textContent=rg;$('#xpt').textContent=`★ ${a}/${b}`;$('#xpb').style.width=p;
@@ -553,6 +574,7 @@ function marks(){$$('.q').forEach(q=>{q.classList.toggle('done',!!done[q.dataset
   $('#mob').innerHTML=li;$('#plist').innerHTML=li;$('#ptx').innerHTML=`Tu es <b>${rg}</b>.<br>Tu as gagné ${a} étoile${a>1?'s':''} sur ${b} et ${n} sceau${n>1?'x':''} sur 6.<br>Termine une partie pour ouvrir la suivante.`;
   const m=EQ.find(x=>x.id===cur);$('#who').textContent=PROF?'Mode enseignant : tout est ouvert':m?`${nomEq(m)} · ${m.classe}`:'';$('#eqb').textContent=PROF?'Quitter le mode enseignant':'Changer d’équipe';
   $$('[data-g]').forEach(g=>{const p=g.dataset.g,o=ouverte(SEC[SEC.indexOf(p)+1]);$('.gc',g).hidden=!o;$('.gl',g).hidden=o})}
+const duree=t=>{const m=Math.round((t||0)/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const nomEq=m=>m.mem.map(x=>(x[0]+' '+x[1]).trim()).join(' et ');
 let tt;const toast=h=>{const t=$('#toast');t.innerHTML=h;t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,h.length>90?5000:2200)};
 const win=id=>{if(done[id])return;const was=WO.map(full),p=$(`.q[data-t=${id}]`)?.closest('section').id;done[id]=1;save();marks();
@@ -830,11 +852,11 @@ function demo(id,A,B,NA,NB,steps,objs){const h=$(id);h.innerHTML='<div></div><p 
 /* ---------- navigation ---------- */
 $('#tabs').innerHTML=NAV.map(([i,t,w])=>`<button role="tab" data-go="${i}"><i class="ico ${ICO[w?w[0]:i]}" ${i==='euler'?'style="background-size:1100%;background-position:77.6% 69.500%"':''} aria-hidden="true"></i><span>${t}${w||i==='defis'?'<small></small>':''}</span></button>`).join('');
 /* pied de chaque étape */
-SEC.forEach((id,i)=>{const n=SEC[i+1],w=n&&WO.find(w=>w[3].includes(n));$('#'+id).insertAdjacentHTML('beforeend',`<div class="fin"><div class="perso ${['fille','garcon','chouette','magicien'][i%4]}"></div><p>${n?'Étape parcourue ?<br>Vérifie que toutes tes étoiles sont gagnées, puis continue.':'Tu es au bout du voyage.<br>Consulte ton parcours pour voir tes sceaux.'}</p>${n?`<button class="btn" data-go="${n}">${w?(w[3][0]===n?'Vers '+w[1].replace(/^L/,'l'):'Étape suivante'):'Vers les défis'}</button>`:''}<button class="btn g" data-go="accueil">Retour à la carte</button></div>`)});
+SEC.forEach((id,i)=>{const n=SEC[i+1],w=n&&WO.find(w=>w[3].includes(n));$('#'+id).insertAdjacentHTML('beforeend',`<div class="fin"><div class="perso ${['fille','garcon','chouette','magicien'][i%4]}"></div><p>${n?'Étape parcourue ?<br>Vérifie que toutes tes étoiles sont gagnées, puis continue.':'Tu es au bout du voyage.<br>Consulte ton suivi pour voir tes résultats.'}</p>${n?`<button class="btn" data-go="${n}">${w?(w[3][0]===n?'Vers '+w[1].replace(/^L/,'l'):'Étape suivante'):'Vers les défis'}</button>`:''}<button class="btn g" data-go="accueil">Retour à la carte</button></div>`)});
 const ST={act1:'1. La clairière',act2:'2. Le bassin',act3:'3. Les arches'};
-function show(id,scroll){$('#toast').hidden=true;if(!ALL.includes(id)||(SEC.includes(id)&&!ouverte(id)))id='accueil';ICI=id;ALL.forEach(i=>$('#'+i).hidden=i!==id);
+function show(id,scroll){$('#toast').hidden=true;if(!ALL.includes(id)||(SEC.includes(id)&&!ouverte(id)))id='accueil';ICI=id;if(id==='parcours')suivi();ALL.forEach(i=>$('#'+i).hidden=i!==id);
   const w=WO.find(w=>w[3].includes(id)),tid=w?w[3][0]:id,B=$('#ban');B.hidden=id==='accueil';
-  const v=w||({defis:[0,'Défis et quêtes',0,[],0,[975,430,235,180],0,'Les îles t’ont tout appris.<br>À toi de choisir la bonne droite.'],bilan:[0,'Le Grimoire des Formules',0,[],0,[215,440,170,130],0,'Tout ce qu’il faut retenir,<br>rassemblé dans un seul livre.'],parcours:[0,'Mon Parcours',0,[],0,[378,492,250,140],0,'Tes étoiles et tes sceaux,<br>île après île.']})[id];
+  const v=w||({defis:[0,'Défis et quêtes',0,[],0,[975,430,235,180],0,'Les îles t’ont tout appris.<br>À toi de choisir la bonne droite.'],bilan:[0,'Le Grimoire des Formules',0,[],0,[215,440,170,130],0,'Tout ce qu’il faut retenir,<br>rassemblé dans un seul livre.'],parcours:[0,'Mon Suivi',0,[],0,[378,492,250,140],0,'Tes résultats, tes compétences<br>et tes sceaux.']})[id];
   if(v){const[x,y,a,b]=v[5],pe={foret:'foret',pic:'ile-pic',sanct:'ile-sanct',vallee:'ile-vallee',ile:'ile-ile',defis:'defis',bilan:'livre',parcours:'magicien'}[w?w[0]:id];B.innerHTML=`<div><h2>${v[1]}</h2><p>${v[7]}</p>${v[3].length>1?`<div class="steps">${v[3].map(s=>`<button data-go="${s}" class="${ouverte(s)?'':'clos'}" aria-current="${s===id}">${ouverte(s)?'':'🔒 '}${ST[s]}</button>`).join('')}</div>`:''}</div>${pe&&id!=='euler'?`<div class="perso ${pe}" style="height:min(38vw,${w?290:270}px)"></div>`:`<div class="isl im" style="aspect-ratio:${a}/${b};background-size:${134400/a}% auto;background-position:${x/(1344-a)*100}% ${y/(756-b)*100}%"></div>`}`}
   $$('#tabs button').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===tid));
   const t=$(`#tabs [data-go=${tid}]`),h=$('#tabs');h.scrollLeft=t.offsetLeft-h.clientWidth/2+t.clientWidth/2;if(scroll)scrollTo(0,0)}
@@ -1199,13 +1221,13 @@ $('#bye').onclick=()=>{save();if(!PROF)envoi('fin');const m=EQ.find(x=>x.id===cu
 document.addEventListener('click',e=>{if(e.target.closest('[data-ens]'))PROF?panneau():enseignant()});
 function enseignant(){const d=dlg(`<h2>Espace enseignant</h2><label for="ac">Code enseignant</label>${sec('ac',12)}><p class="err" id="ae" role="alert"></p><div class="row"><button class="btn" id="ao">Entrer</button><button class="btn g" data-x>Retour</button></div>`);
   const go=()=>{const c=net($('#ac').value);if(hsh('v|'+c)!==HPROF){$('#ac').value='';$('#ae').textContent='Code incorrect.';return}save();panneau(c)};$('#ao').onclick=go;entree(d,go);$('#ac').focus()}
-const duree=t=>{const m=Math.round((t||0)/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 function panneau(c=PROF){const tot=$$('.q').length,L=EQ.slice().sort((a,b)=>(a.classe+nomEq(a)).localeCompare(b.classe+nomEq(b)));
   const d=dlg(`<h2>Espace enseignant</h2><div class="row"><button class="btn" id="pv">Visiter avec tout ouvert</button><button class="btn g" data-x>Fermer</button></div>
    <h3>Codes d’ouverture des parties</h3><p>L’élève touche la partie fermée, puis vous saisissez le code. Il reste masqué pendant la saisie.<br>Les codes sont les mêmes pour toutes les équipes et toutes les tablettes.</p><div class="scroll"><table class="pt"><tr><th>Partie</th><th>Code</th></tr>${SEC.slice(1).map(i=>{const k=codeDe(i,c);return `<tr><td>${NOMP[i]}</td><td><code>${k.slice(0,3)}-${k.slice(3)}</code></td></tr>`}).join('')}</table></div>
-   <h3>Équipes de cette tablette</h3>${L.length?`<div class="scroll"><table class="pt"><tr><th>Classe</th><th>Équipe</th><th>Code secret</th><th>Étoiles</th><th>Erreurs</th><th>Corrections vues</th><th>Temps</th><th></th></tr>${L.map(m=>{const x=charge(m.id),k=Object.values(x.k);return `<tr><td>${esc(m.classe)}</td><td>${esc(nomEq(m))}</td><td>${m.code}</td><td>${Object.keys(x.done).length}/${tot}</td><td>${k.reduce((a,y)=>a+y[0]-y[1],0)}</td><td>${Object.keys(x.vu).length}</td><td>${duree(x.t)}</td><td><button data-sup="${m.id}">Supprimer</button></td></tr>`}).join('')}</table></div>`:'<p>Aucune équipe.</p>'}
+   <h3>Équipes de cette tablette</h3>${L.length?`<div class="scroll"><table class="pt"><tr><th>Classe</th><th>Équipe</th><th>Code secret</th><th>Étoiles</th><th>Erreurs</th><th>Corrections vues</th><th>Temps</th><th></th></tr>${L.map(m=>{const x=charge(m.id),k=Object.values(x.k);return `<tr><td>${esc(m.classe)}</td><td>${esc(nomEq(m))}</td><td>${m.code}</td><td>${Object.keys(x.done).length}/${tot}</td><td>${k.reduce((a,y)=>a+y[0]-y[1],0)}</td><td>${Object.keys(x.vu).length}</td><td>${duree(x.t)}</td><td style="white-space:nowrap"><button data-fi="${m.id}">Voir le suivi</button> <button data-sup="${m.id}">Supprimer</button></td></tr>`}).join('')}</table></div>`:'<p>Aucune équipe.</p>'}
    <h3>Suivi Google Sheets</h3><p>${SUIVI_URL?'L’adresse du suivi est inscrite dans le fichier.':'Aucune adresse n’est encore inscrite dans le fichier. Vous pouvez en régler une pour cette tablette seulement.'}</p><label for="su">Adresse de l’application Web (…/exec)</label><input id="su" value="${esc(adr())}" autocomplete="off" spellcheck="false"><div class="row"><button class="btn g" id="se">Enregistrer et tester</button><span id="st" role="status"></span></div>`,1);
   $('#pv').onclick=()=>{ouvreEq(null);PROF=c;marks();show('accueil',1);ferme();couv(0)};
+  $$('[data-fi]',d).forEach(b=>b.onclick=()=>{const m=EQ.find(x=>x.id===b.dataset.fi),e=charge(m.id);dlg(`<h2>${esc(nomEq(m))}</h2><p>${esc(m.classe)} · ★ ${Object.keys(e.done).length}/${tot}</p><h3>Compétences</h3>${hComp(e)}<h3>Résultats, partie par partie</h3>${hPart(e)}<div class="row"><button class="btn" id="pr">Retour</button></div>`,1);$('#pr').onclick=()=>panneau(c)});
   $$('[data-sup]',d).forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer ?';b.style.color='#B3261E';return}const id=b.dataset.sup;EQ=EQ.filter(m=>m.id!==id);ecrire(EK+'-equipes',EQ);try{localStorage.removeItem(EK+':'+id)}catch(e){}if(cur===id){ouvreEq(null);couv(1)}panneau(c)});
   $('#se').onclick=()=>{const u=$('#su').value.trim(),o=$('#st');if(u&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){o.textContent='L’adresse doit commencer par https://script.google.com et finir par /exec.';return}
     ecrire(EK+'-suivi',u===SUIVI_URL?'':u);if(!u){o.textContent='Suivi désactivé sur cette tablette.';return}o.textContent='Test en cours…';fetch(u).then(x=>x.json()).then(x=>o.textContent=x.ok?'Connexion réussie.':'Réponse inattendue du tableur.').catch(()=>o.textContent='Connexion impossible. Vérifiez l’adresse, l’accès « Tout le monde » et la connexion Internet.')}}
